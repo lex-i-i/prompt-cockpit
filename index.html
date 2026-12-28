@@ -133,6 +133,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-
 #gform{flex-wrap:wrap}#gform button{width:100%}.sr{grid-template-columns:1fr 1fr}.sr b{grid-column:1/-1}}
 @media(display-mode:standalone){#tab{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#nm{max-width:26rem}
 
 </style></head><body>
 <header id="top"><div class="win" id="win">
@@ -150,7 +151,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-
 <nav id="nav" aria-label="Bereiche"></nav>
 <main><a class="nxt" id="nb" href="#cockpit"><b>Dein nächster Schritt</b> <span id="nx"></span></a><p class="nxt dim" id="noch" hidden></p>
 
-<div id="v-start" hidden><div class="two breiter">
+<div id="v-start" hidden><section class="du" id="nmf"><label for="nm"><b>Wie heißt du?</b><input id="nm" maxlength="30" autocomplete="given-name" placeholder="Dein Vorname"></label><p class="note">Dein Name bleibt auf diesem Gerät.</p></section><div class="two breiter">
 <section class="du"><h2>So läuft dein Flug</h2><ol class="weg">
 <li><b>Üben.</b> Acht kurze Übungen warten auf dich. Nach jeder geht in deinem Cockpit ein Teil an. Mit dem dritten Teil hebst du ab.</li>
 <li><b>Bauen.</b> Danach machst du eigene Projekte, zum Beispiel ein Spiel. Das Cockpit hilft dir Schritt für Schritt.</li>
@@ -448,7 +449,9 @@ const TP={}; // Tipps der geladenen Übungen
 const fixl=z=>{const o={};if(z&&typeof z==='object')for(const k of Object.keys(z)){const x=z[k];if(/^(\d|[a-z0-9]{4}|t\d{1,6}-\d)$/.test(k)&&x&&typeof x==='object')o[k]={f:Math.max(0,x.f|0),h:Math.max(0,x.h|0),d:String(x.d??'').slice(0,10),n:x.n|0,w:x.w|0,a:x.a?1:0,ok:x.ok?1:0}}return o};
 const fixt=a=>(Array.isArray(a)?a:[]).filter(p=>p&&Array.isArray(p.ue)).map(p=>({id:p.id|0,t:String(p.t??''),g:String(p.g??''),ue:p.ue.filter(u=>u&&typeof u==='object').map(u=>{const o={r:Math.max(0,Math.min(2,u.r|0))};for(const f of 'nsxywqeab')o[f]=String(u[f]??'');for(const f of 'mpho')o[f]=(Array.isArray(u[f])?u[f]:[]).map(String);return o})}));
 let st={g:'Spiel',v:JSON.parse(JSON.stringify(G)),u:0,n:[],c:{}};
-const norm=s=>{st={g:G[s.g]?s.g:'Spiel',v:{...JSON.parse(JSON.stringify(G)),...(s.v||{})},u:Math.max(0,Math.min(8,s.u|0)),n:Array.isArray(s.n)?s.n:[],c:s.c||{},own:['atr',...(Array.isArray(s.own)?s.own:[]).filter(k=>k!=='atr'&&A[k])],sk:s.sk||{},fly:s.fly||'atr',liv:LV.includes(s.liv)?s.liv:LV[0],pr:Array.isArray(s.pr)?s.pr:[],old:+s.old||0,f1:Array.isArray(s.f1)?s.f1:null,f2:Array.isArray(s.f2)?s.f2:null,ab:s.ab===1?1:0,gp:fixp(s.gp),gd:(Array.isArray(s.gd)?s.gd:[]).map(fixp).filter(p=>p.m),bw:(Array.isArray(s.bw)?s.bw:[]).map(fixb),old2:+s.old2||0,gm:s.gm&&typeof s.gm==='object'?s.gm:{},sc:s.sc||{},kz:fixk(s.kz),lz:fixl(s.lz),tr:fixt(s.tr),trn:Math.max(s.trn|0,0,...fixt(s.tr).map(p=>p.id)),old3:Math.max(0,+s.old3||0),in:s.in?1:0};if(st.v.Spiel?.[1]==='Ich habe schon etwas in Roblox programmiert.')st.v.Spiel=[...st.v.Spiel.slice(0,1),G.Spiel[1],...st.v.Spiel.slice(2)];
+// Fester Name nur in der privaten Fassung, siehe build.py. Sonst fragt die App danach und merkt ihn sich auf dem Gerät.
+const NAME='',fixn=n=>typeof n==='string'?n.replace(/\s+/g,' ').trim().slice(0,30):'',gruss=()=>{const n=st.nm||NAME;return'Willkommen an Bord'+(n?', '+n:'')};
+const norm=s=>{st={nm:fixn(s.nm),g:G[s.g]?s.g:'Spiel',v:{...JSON.parse(JSON.stringify(G)),...(s.v||{})},u:Math.max(0,Math.min(8,s.u|0)),n:Array.isArray(s.n)?s.n:[],c:s.c||{},own:['atr',...(Array.isArray(s.own)?s.own:[]).filter(k=>k!=='atr'&&A[k])],sk:s.sk||{},fly:s.fly||'atr',liv:LV.includes(s.liv)?s.liv:LV[0],pr:Array.isArray(s.pr)?s.pr:[],old:+s.old||0,f1:Array.isArray(s.f1)?s.f1:null,f2:Array.isArray(s.f2)?s.f2:null,ab:s.ab===1?1:0,gp:fixp(s.gp),gd:(Array.isArray(s.gd)?s.gd:[]).map(fixp).filter(p=>p.m),bw:(Array.isArray(s.bw)?s.bw:[]).map(fixb),old2:+s.old2||0,gm:s.gm&&typeof s.gm==='object'?s.gm:{},sc:s.sc||{},kz:fixk(s.kz),lz:fixl(s.lz),tr:fixt(s.tr),trn:Math.max(s.trn|0,0,...fixt(s.tr).map(p=>p.id)),old3:Math.max(0,+s.old3||0),in:s.in?1:0};if(st.v.Spiel?.[1]==='Ich habe schon etwas in Roblox programmiert.')st.v.Spiel=[...st.v.Spiel.slice(0,1),G.Spiel[1],...st.v.Spiel.slice(2)];
 if(!st.own.includes(st.fly))st.fly='atr';const c=st.c;st.c={on:!!c.on,sp:+(c.sp??60),al:+(c.al??0),to:L[c.to]?c.to:'Inseln',ra:!!c.ra,ap:!!c.ap,out:!!c.out}};
 let raw={};try{raw=JSON.parse(localStorage.getItem(KEY))||{}}catch{}norm(raw);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
@@ -482,7 +485,7 @@ if(!st.f2&&can2()&&st.f1&&st.pr.filter(p=>p.ok).length>1)return['Bereit für den
 const an=k=>k==='training'?tDone()>0||st.tr.length>0:k==='gedanken'||k==='projekte'?st.u>2||st.pr.length>0||st.gd.length>0||st.old>0:k==='hangar'?st.u===8||st.own.length>1:k==='bauen'?st.bw.length>0||st.old>=50||st.pr.some(p=>p.ok):true;
 const seite=()=>document.body.dataset.v||'start';
 let jub=null;
-const titel=()=>{const h=seite(),u=st.u;return h!=='cockpit'?TITEL[h]:jub||(u===8?['Dein Cockpit ist komplett','Alle acht Teile sind an. Jetzt zählen deine eigenen Projekte.']:u>2?['Guten Flug',`${u} von 8 Teilen sind an.`]:u?['Auf der Startbahn',u===2?'Noch eine Übung, dann hebst du ab.':'Noch zwei Übungen, dann hebst du ab.']:st.f1?['Bereit zum Einschalten','Dein erstes Bedienteil wartet auf dich.']:['Willkommen an Bord','Mit jeder Übung geht in deinem Cockpit ein Teil an.'])};
+const titel=()=>{const h=seite(),u=st.u;return h==='start'?[gruss(),TITEL.start[1]]:h!=='cockpit'?TITEL[h]:jub||(u===8?['Dein Cockpit ist komplett','Alle acht Teile sind an. Jetzt zählen deine eigenen Projekte.']:u>2?['Guten Flug',`${u} von 8 Teilen sind an.`]:u?['Auf der Startbahn',u===2?'Noch eine Übung, dann hebst du ab.':'Noch zwei Übungen, dann hebst du ab.']:st.f1?['Bereit zum Einschalten','Dein erstes Bedienteil wartet auf dich.']:[gruss(),'Mit jeder Übung geht in deinem Cockpit ein Teil an.'])};
 // Fluglage: links Tokens, rechts geschaffte Übungen
 const band=(x,v,s,max,l)=>{let o=`<path d="M${x} 38h52v220h-52z" fill="#33424e"/>`;for(let k=-2;k<3;k++){const w=v+k*s;if(k&&w>=0&&w<=max)o+=`<text x="${x+26}" y="${154-k*43}" font-size="14" fill="#dfe9ef">${w}</text>`}return o+`<rect x="${x-4}" y="131" width="60" height="34" rx="4" fill="#0b1116" stroke="#ffd84a" stroke-width="2"/><text x="${x+26}" y="155" font-size="${String(v).length>3?17:20}" font-weight="700" fill="#46f08f">${v}</text><text x="${x+26}" y="284" font-size="14" fill="#7fe6ff">${l}</text>`};
 $('pfd').innerHTML='<clipPath id="pfc"><rect x="88" y="38" width="184" height="220" rx="28"/></clipPath><g clip-path="url(#pfc)"><g id="pfh"><path d="M-100-200h560v348H-100z" fill="#2f97e8"/><path d="M-100 148h560v400H-100z" fill="#8b5a2c"/><path d="M-100 147h560v3H-100zM154 60h52v2h-52zM166 82h28v2h-28zM154 104h52v2h-52zM166 126h28v2h-28zM166 170h28v2h-28zM154 192h52v2h-52zM166 214h28v2h-28z" fill="#fff"/></g></g><path d="M112 145h40v12h-7v-6h-33zM248 145h-40v12h7v-6h33z" fill="#0b1116" stroke="#ffd84a" stroke-width="2"/><rect x="176" y="144" width="8" height="8" fill="#0b1116" stroke="#ffd84a" stroke-width="2"/><g id="pft" text-anchor="middle"></g>';
@@ -601,7 +604,7 @@ const up=r.filter(x=>x[2]>x[1]),dn=r.filter(x=>x[2]<x[1]);v.innerHTML=`<h3>${up.
 $('v-fortschritt').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)flight(+b.dataset.w);if(b.dataset.go)location.hash=b.dataset.go;if(b.id==='e1')copy(proof(),$('em'));if(b.id==='e2')copy(folder(),$('em'))};
 $('sg').onchange=e=>{const k=e.target.id.slice(1),v=e.target.value;if(v==='–')delete st.sc[k];else st.sc[k]=+v;save();verdict()};
 $('bk').onclick=()=>copy(JSON.stringify(st),$('logMsg'));
-$('im').onclick=()=>{try{const s=JSON.parse($('bi').value);if(!s||typeof s!=='object'||!s.c)throw 0;s.pr=(Array.isArray(s.pr)?s.pr:[]).map(p=>({n:'',w:'',e:'',p1:'',p2:'',b:'',l:'',...p,s:[0,1,2].map(j=>[String(p.s?.[j]?.[0]??''),String(p.s?.[j]?.[1]??'')]),ok:p.ok?1:0}));norm(s);st.in=1;save();all();$('logMsg').textContent='Spielstand geladen.'}catch{$('logMsg').textContent='Das ist kein gültiger Spielstand. Füge den ganzen kopierten Text ein.'}};
+$('im').onclick=()=>{try{const s=JSON.parse($('bi').value);if(!s||typeof s!=='object'||!s.c)throw 0;s.pr=(Array.isArray(s.pr)?s.pr:[]).map(p=>({n:'',w:'',e:'',p1:'',p2:'',b:'',l:'',...p,s:[0,1,2].map(j=>[String(p.s?.[j]?.[0]??''),String(p.s?.[j]?.[1]??'')]),ok:p.ok?1:0}));norm({...s,nm:s.nm||st.nm});st.in=1;save();all();$('logMsg').textContent='Spielstand geladen.'}catch{$('logMsg').textContent='Das ist kein gültiger Spielstand. Füge den ganzen kopierten Text ein.'}};
 let pick=null;
 const gstep=()=>{const p=st.gp,n=p.t.length;$('g2').hidden=n<5;$('g3').hidden=n<5||!p.m;const s=sorted(p)&&n>=5&&!!p.m;$('g4').hidden=!s;const ok=s&&len(p.c,15)&&len(p.a,10);$('g5').hidden=!ok;$('gc').textContent=n<5?`${n} Gedanken. Sammle mindestens 5, gern mehr.`:`${n} Gedanken. Dir fällt später noch was ein? Einfach dazuschreiben.`;
 if(ok){$('gv').textContent=p.t.map(x=>x.x).join(', ');$('go').textContent=ptext(p)}$('gf').disabled=!len(p.r,15)};
@@ -1078,7 +1081,9 @@ const liste=()=>GR.map((g,k)=>`<div><h3>${g}</h3><ul>${SEITEN.filter(s=>s[3]===k
 $('mb').onclick=()=>{$('ml').innerHTML=liste()+`<div><ul>${eintrag(SEITEN[0])}</ul></div>`;$('mehr').showModal()};
 $('mehr').onclick=e=>{if(e.target.closest('a,[data-x]')||e.target===$('mehr'))$('mehr').close()};
 // Beim ersten Öffnen kommt immer zuerst die Einleitung
-let da=0;const route=()=>{let h=location.hash.slice(1),neu=!st.in;if(!V.includes(h))h='cockpit';if(!st.in){if(!da){h='start';try{history.replaceState(null,'','#start')}catch{}}else if(h!=='start'){st.in=1;save()}}const erst=!da;da=1;jub=null;
+let da=0;$('nm').oninput=()=>{st.nm=fixn($('nm').value);save();head()};
+// Persönlicher Link: …/#name=Mia begrüßt mit Namen, der Name geht dabei an keinen Server.
+const route=()=>{const pl=/^#name=(.+)/.exec(location.hash);if(pl){try{st.nm=fixn(decodeURIComponent(pl[1]))}catch{}save();history.replaceState(null,'','#start')}$('nm').value=st.nm;$('nmf').hidden=!!NAME;let h=location.hash.slice(1),neu=!st.in;if(!V.includes(h))h='cockpit';if(!st.in){if(!da){h='start';try{history.replaceState(null,'','#start')}catch{}}else if(h!=='start'){st.in=1;save()}}const erst=!da;da=1;jub=null;
 document.body.dataset.v=h;document.body.classList.toggle('boot',neu&&!calm);if(neu)setTimeout(()=>document.body.classList.remove('boot'),1500);$('win').className='win '+(h==='cockpit'||h==='start'?'gross':'klein');$('view').hidden=h!=='cockpit';$('pb').hidden=h!=='start';$('nb').hidden=h==='cockpit'||h==='start';if($('mehr').open)$('mehr').close();
 for(const v of V)$('v-'+v).hidden=v!==h;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('mb').classList.toggle('hier',!['cockpit','projekte','katze'].includes(h));
 if(h==='start')$('seiten').innerHTML=liste();outside();head();draw();if(h==='hangar')hangar();if(h==='gedanken')gdone();if(h==='katze')kprj();if(h==='training')training();if(h==='fortschritt')prog();scrollTo(0,0);const n=$('nav'),cur=n.querySelector('[aria-current]');n.scrollLeft=cur.offsetLeft-n.offsetLeft-60;if(!erst)$('pt').focus({preventScroll:true})};
