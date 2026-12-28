@@ -9,3 +9,5 @@ Eine Lern-App im Flugzeug-Cockpit: gute Aufträge an eine KI schreiben, eigene I
 Schrift: [B612](https://github.com/polarsys/b612), entwickelt für Flugzeug-Cockpits, SIL Open Font License 1.1 (siehe SCHRIFT-LIZENZ.txt).
 
 Überschriften: [Bitcount](https://github.com/petrvanblokland/TYPETR-Bitcount), SIL Open Font License 1.1 (siehe SCHRIFT-LIZENZ-Bitcount.txt).
+
+3D-Cockpit: gebaut mit [three.js](https://github.com/mrdoob/three.js), MIT License, Copyright © 2010-2026 three.js authors. Gezeichnet nach dem Vorbild eines Airbus A320, ohne Verbindung zu Airbus. Ohne WebGL zeigt die App eine einfache Ansicht.
