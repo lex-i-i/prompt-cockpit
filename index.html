@@ -1080,10 +1080,11 @@ $('nav').innerHTML=SEITEN.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('');
 const liste=()=>GR.map((g,k)=>`<div><h3>${g}</h3><ul>${SEITEN.filter(s=>s[3]===k).map(eintrag).join('')}</ul></div>`).join('');
 $('mb').onclick=()=>{$('ml').innerHTML=liste()+`<div><ul>${eintrag(SEITEN[0])}</ul></div>`;$('mehr').showModal()};
 $('mehr').onclick=e=>{if(e.target.closest('a,[data-x]')||e.target===$('mehr'))$('mehr').close()};
-// Beim ersten Öffnen kommt immer zuerst die Einleitung
-let da=0;$('nm').oninput=()=>{st.nm=fixn($('nm').value);save();head()};
+$('nm').oninput=()=>{st.nm=fixn($('nm').value);save();head()};
 // Persönlicher Link: …/#name=Mia begrüßt mit Namen, der Name geht dabei an keinen Server.
-const route=()=>{const pl=/^#name=(.+)/.exec(location.hash);if(pl){try{st.nm=fixn(decodeURIComponent(pl[1]))}catch{}save();history.replaceState(null,'','#start')}$('nm').value=st.nm;$('nmf').hidden=!!NAME;let h=location.hash.slice(1),neu=!st.in;if(!V.includes(h))h='cockpit';if(!st.in){if(!da){h='start';try{history.replaceState(null,'','#start')}catch{}}else if(h!=='start'){st.in=1;save()}}const erst=!da;da=1;jub=null;
+// Jedes Öffnen beginnt auf Start. Nur wer die Seite im selben Tab neu lädt, bleibt, wo er war.
+let da=0,frisch=true;try{frisch=!sessionStorage.getItem('offen');sessionStorage.setItem('offen','1')}catch{}
+const route=()=>{const pl=/^#name=(.+)/.exec(location.hash);if(pl){try{st.nm=fixn(decodeURIComponent(pl[1]))}catch{}save();history.replaceState(null,'','#start')}$('nm').value=st.nm;$('nmf').hidden=!!NAME;let h=location.hash.slice(1),neu=!st.in;const ohne=!V.includes(h);if(ohne||!da&&(frisch||!st.in)){h='start';try{history.replaceState(null,'','#start')}catch{}}else if(!st.in&&h!=='start'){st.in=1;save()}const erst=!da;da=1;jub=null;
 document.body.dataset.v=h;document.body.classList.toggle('boot',neu&&!calm);if(neu)setTimeout(()=>document.body.classList.remove('boot'),1500);$('win').className='win '+(h==='cockpit'||h==='start'?'gross':'klein');$('view').hidden=h!=='cockpit';$('pb').hidden=h!=='start';$('nb').hidden=h==='cockpit'||h==='start';if($('mehr').open)$('mehr').close();
 for(const v of V)$('v-'+v).hidden=v!==h;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('mb').classList.toggle('hier',!['cockpit','projekte','katze'].includes(h));
 if(h==='start')$('seiten').innerHTML=liste();outside();head();draw();if(h==='hangar')hangar();if(h==='gedanken')gdone();if(h==='katze')kprj();if(h==='training')training();if(h==='fortschritt')prog();scrollTo(0,0);const n=$('nav'),cur=n.querySelector('[aria-current]');n.scrollLeft=cur.offsetLeft-n.offsetLeft-60;if(!erst)$('pt').focus({preventScroll:true})};
